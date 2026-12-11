@@ -1,2 +1,36 @@
-# README-Dungeon-Challenges
-A segment designed for profile readmes, where you can solve puzzles and crawl through a dungeon in only github actions
+# README Dungeon Challenges
+
+<details>
+<summary><h2>Instructions</h2></summary>
+
+Solve the puzzles to defeat the hostiles in the room, and unlock the exits.<br>
+View a map of the dungeon discovered so far [here](#map).<br>Check out the adventurers who've joined the party [here](#the-party).<br>
+Find out more about how this all works over at [its repo](TBA).
+
+</details>
+
+## Current Room
+
+<!-- Selected room image, using ffmpeg image overlaying from a premade set of assets keeping it gh actions only i think -->
+<div>
+<img alt="Static Badge" src="https://img.shields.io/badge/DIFFICULTY-Medium-orange?style=for-the-badge" height="16"> 
+<img alt="Static Badge" src="https://img.shields.io/badge/ROOM_TYPE-Combat-pink?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-3-red?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-2%2F3-purple?style=for-the-badge" height="16">
+</div>
+
+## Map
+
+<pre><code>
+</code></pre>
+
+~~_Click any room to jump there and view the submitted solutions_~~<br>
+Navigation **LOCKED** due to active encouter
+
+## Recent Actions
+
+<!-- log of all recent actions -->
+
+## The Party
+
+<!-- Profiles and XP for each person joined -->
