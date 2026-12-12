@@ -1,4 +1,8 @@
 name: Check Submitted Answer
+
+permissions:
+  contents: write
+
 on:
   workflow_call:
     inputs:
@@ -16,10 +20,10 @@ jobs:
   check-answer:
     runs-on: ubuntu-latest
     outputs:
-      close_message: ${{ steps.check_answer.outputs.close_message }}
+      close_message: ${{ steps.return.outputs.close_message }}
     steps:
-      - name: Check Answer
-        id: check_answer
+      - name: Parse Input
+        id: parse
         env:
           BODY: ${{ inputs.body }}
         run: |
@@ -42,9 +46,97 @@ jobs:
               answer="${BASH_REMATCH[1]}"
           fi
 
-          {
-            echo "close_message<<EOF"
-            echo "Room: ${room_id} Hostile: ${hostile_id}"
-            echo "Attempted Answer: ${answer}"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+          if [[ -z "$room_id" ]]; then
+            echo "Room ID cannot be null"
+            exit 1
+          fi
+          if [[ -z "$hostile_id" ]]; then
+            echo "Hostile ID cannot be null"
+            exit 1
+          fi
+          if [[ -z "$answer" ]]; then
+            echo "You must provide an answer"
+            exit 1
+          fi
+
+          echo "room_id=${room_id}" >> "$GITHUB_OUTPUT"
+          echo "hostile_id=${hostile_id}" >> "$GITHUB_OUTPUT"
+          echo "answer=${answer}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repo
+        id: checkout
+        uses: actions/checkout@v7
+
+      - name: Check Room is current
+        env:
+          ROOM_ID: ${{steps.parse.outputs.room_id}}
+        id: check_room
+        run: |
+          if [[ "$(jq -r '.id' state/current.json)" != "$ROOM_ID" ]]; then
+            echo "Current room does not match submitted room"  
+            exit 1
+          fi
+
+      - name: Check hostile exists and not solved
+        env:
+          HOSTILE_ID: ${{steps.parse.outputs.hostile_id}}
+        run: |
+          if [[ "$(jq 'any(.hostiles[]; .id == (env.HOSTILE_ID | tonumber))' state/current.json)" != "true" ]]; then
+            echo "Hostile does not exist"  
+            exit 1
+          fi
+
+          if [[ "$(jq -r '.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .challenge.solved' state/current.json)" == "true" ]]; then
+            echo "Hostile already defated"  
+            exit 1
+          fi
+
+      - name: Check Answer
+        env:
+          ANSWER: ${{steps.parse.outputs.answer}}
+          HOSTILE_ID: ${{steps.parse.outputs.hostile_id}}
+        id: check_answer
+        run: |
+          correct=$(jq -r '.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .challenge.answer' state/current.json)
+          if [[ "$correct" == "$ANSWER" ]]; then
+            echo "Correct!"
+            echo "correct=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Wrong answer :("
+            echo "correct=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mark as Defeated
+        env:
+          HOSTILE_ID: ${{steps.parse.outputs.hostile_id}}
+        id: record_defeat
+        if: steps.check_answer.outputs.correct == 'true'
+        run: |
+          jq '(.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .challenge.solved) = true' state/current.json > tmp.json && mv tmp.json state/current.json
+          jq '(.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .defeated) = true' state/current.json > tmp.json && mv tmp.json state/current.json
+
+          if [[ "$(jq 'all(.hostiles[]; .defeated == true)' state/current.json)" == "true" ]]; then
+            echo "Room completed"
+            jq '.cleared = true' state/current.json > tmp.json && mv tmp.json state/current.json
+          fi
+
+      - name: Commit Edits
+        id: commit
+        if: steps.record_defeat.conclusion == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || git commit -m "record challenge solved"
+          git push
+
+      - name: Report Result
+        id: return
+        env:
+          CORRECT: ${{steps.check_answer.outputs.correct}}
+        run: |
+          if [[ "$CORRECT" == "true" ]]; then
+            echo "close_message=✅ Answer Correct! Hostile is defeated" >> "$GITHUB_OUTPUT"
+          else 
+            echo "close_message=❌ Not quite! Try again :)" >> "$GITHUB_OUTPUT"
+          fi
