@@ -1,0 +1,15 @@
+name: Move to a new room
+description: Jump to a new location
+title: "Navigating to: "
+labels: ["action.navigate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit this issue to move the party to the selected room.
+  - type: input
+    id: room_id
+    attributes:
+      label: New Room ID
+    validations:
+      required: true
