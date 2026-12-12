@@ -1,0 +1,21 @@
+name: Check Submitted Answer
+on:
+  workflow_call:
+    inputs:
+      author:
+        required: true
+        type: string
+      body:
+        required: true
+        type: string
+
+jobs:
+  check-answer:
+    runs-on: ubuntu-latest
+    outputs:
+      close_message: ${{ steps.check_answer.outputs.close_message }}
+    steps:
+      - name: Check Answer
+        id: check_answer
+        run: |
+          echo "close_message=Checking answers workflow triggered!" >> "$GITHUB_OUTPUT"

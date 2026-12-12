@@ -1,0 +1,21 @@
+name: Move through Rooms
+on:
+  workflow_call:
+    inputs:
+      author:
+        required: true
+        type: string
+      body:
+        required: true
+        type: string
+
+jobs:
+  check-answer:
+    runs-on: ubuntu-latest
+    outputs:
+      close_message: ${{ steps.navigate.outputs.close_message }}
+    steps:
+      - name: Navigate
+        id: navigate
+        run: |
+          echo "close_message=Navigation workflow triggered!" >> "$GITHUB_OUTPUT"
