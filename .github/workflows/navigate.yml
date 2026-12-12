@@ -8,9 +8,12 @@ on:
       body:
         required: true
         type: string
+    outputs:
+      close_message:
+        value: ${{jobs.navigate.outputs.close_message}}
 
 jobs:
-  check-answer:
+  navigate:
     runs-on: ubuntu-latest
     outputs:
       close_message: ${{ steps.navigate.outputs.close_message }}
