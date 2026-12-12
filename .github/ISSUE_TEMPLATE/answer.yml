@@ -1,6 +1,6 @@
 name: Submit an Answer
 description: Submit an answer to a challenge to battle a hostile
-title: "[Answer Attempt]: "
+title: "New Answer Attempt"
 labels: ["action.answer"]
 body:
   - type: markdown
@@ -19,6 +19,11 @@ body:
       label: Hostile ID
     validations:
       required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The Challenge
+      description: (The problem you're attempting; provided for reference only)
   - type: input # change to textarea??
     id: answer
     attributes:
