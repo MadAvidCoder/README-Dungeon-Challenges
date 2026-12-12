@@ -20,5 +20,13 @@ jobs:
     steps:
       - name: Navigate
         id: navigate
+        env:
+          BODY: ${{ inputs.body }}
         run: |
-          echo "close_message=Navigation workflow triggered!" >> "$GITHUB_OUTPUT"
+          room_id=""
+          regex_room=$'### New Room ID\r?\n\r?\n([0-9]+)'
+          if [[ "$BODY" =~ $regex_room ]]; then
+              room_id="${BASH_REMATCH[1]}"
+          fi
+          
+          echo "close_message=Moving to ${room_id}!" >> "$GITHUB_OUTPUT"
