@@ -44,4 +44,4 @@ jobs:
             CLOSE_MESSAGE="Invalid action selected. Please use the provided issue templates, by pressing a link on the main README."
           fi
 
-          gh issue close "$ISSUE_NUMBER" --comment "$CLOSE_MESSAGE" --reason "completed"
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$CLOSE_MESSAGE" --reason "completed"
