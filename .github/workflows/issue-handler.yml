@@ -34,6 +34,7 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ANSWER_MESSAGE: ${{ needs.check-answer.outputs.close_message }}
           NAVIGATE_MESSAGE: ${{ needs.navigate.outputs.close_message }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           CLOSE_MESSAGE="$ANSWER_MESSAGE"
           if [[ -z "$CLOSE_MESSAGE" ]]; then
