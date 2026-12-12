@@ -23,6 +23,7 @@ jobs:
         env:
           BODY: ${{ inputs.body }}
         run: |
+          echo "$BODY"
           room_id=""
           hostile_id=""
           answer=""
