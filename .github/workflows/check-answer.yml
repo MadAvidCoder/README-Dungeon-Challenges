@@ -28,17 +28,17 @@ jobs:
           hostile_id=""
           answer=""
 
-          regex_room=$'### Room ID\r\n\r\n([0-9]+)'
+          regex_room=$'### Room ID\r?\n\r?\n([0-9]+)'
           if [[ "$BODY" =~ $regex_room ]]; then
               room_id="${BASH_REMATCH[1]}"
           fi
 
-          regex_hostile=$'### Hostile ID\r\n\r\n([0-9]+)'
+          regex_hostile=$'### Hostile ID\r?\n\r?\n([0-9]+)'
           if [[ "$BODY" =~ $regex_hostile ]]; then
               hostile_id="${BASH_REMATCH[1]}"
           fi
 
-          regex_answer=$'### Your Answer\r\n\r\n(.+)'
+          regex_answer=$'### Your Answer\r?\n\r?\n(.+)'
           if [[ "$BODY" =~ $regex_answer ]]; then
               answer="${BASH_REMATCH[1]}"
           fi
