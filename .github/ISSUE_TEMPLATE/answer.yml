@@ -19,11 +19,6 @@ body:
       label: Hostile ID
     validations:
       required: true
-  - type: textarea
-    id: problem
-    attributes:
-      label: The Challenge
-      description: (The problem you're attempting; provided for reference only)
   - type: input # change to textarea??
     id: answer
     attributes:
