@@ -1,0 +1,27 @@
+name: Submit an Answer
+description: Submit an answer to a challenge to battle a hostile
+title: "[Answer Attempt]: "
+labels: ["action.answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Attack an enemy, by completing the challenge!
+  - type: input
+    id: room_id
+    attributes:
+      label: Room ID
+    validations:
+      required: true
+  - type: input
+    id: hostile_id
+    attributes:
+      label: Hostile ID
+    validations:
+      required: true
+  - type: input # change to textarea??
+    id: answer
+    attributes:
+      label: Your Answer
+    validations:
+      required: true
