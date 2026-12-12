@@ -20,5 +20,26 @@ jobs:
     steps:
       - name: Check Answer
         id: check_answer
+        env:
+          BODY: ${{ inputs.body }}
         run: |
-          echo "close_message=Checking answers workflow triggered!" >> "$GITHUB_OUTPUT"
+          room_id=""
+          hostile_id=""
+          answer=""
+
+          if [[ "$BODY" =~ ### Room ID\r\n\r\n([0-9]+) ]]; then
+              room_id="${BASH_REMATCH[1]}"
+          fi
+          if [[ "$BODY" =~ ### Hostile ID\r\n\r\n([0-9]+) ]]; then
+              hostile_id="${BASH_REMATCH[1]}"
+          fi
+          if [[ "$BODY" =~ ### Your Answer\r\n\r\n(.+) ]]; then
+              answer="${BASH_REMATCH[1]}"
+          fi
+          {
+            echo "close_message<<EOF"
+            echo "Room: ${room_id} Hostile: ${hostile_id}"
+            echo "Attempted Answer: ${answer}"
+            echo "EOF"
+          }
+          >> "$GITHUB_OUTPUT"
