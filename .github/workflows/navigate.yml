@@ -33,6 +33,7 @@ jobs:
           if [[ -z "$room_id" ]]; then
             echo "Room ID cannot be null"
             exit 1
+          fi
 
           echo "room_id=${room_id}" >> "$GITHUB_OUTPUT"
 
@@ -47,6 +48,8 @@ jobs:
             echo "Cannot move whilst in an active encouter"
             exit 1
           fi
+      
+      # TODO: Check if room exists
 
       - name: Navigate
         id: navigate
