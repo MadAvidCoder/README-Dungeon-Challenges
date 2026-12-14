@@ -18,15 +18,65 @@ jobs:
     outputs:
       close_message: ${{ steps.navigate.outputs.close_message }}
     steps:
-      - name: Navigate
-        id: navigate
+      - name: Parse Input
+        id: parse
         env:
           BODY: ${{ inputs.body }}
         run: |
           room_id=""
+
           regex_room=$'### New Room ID\r?\n\r?\n([0-9]+)'
           if [[ "$BODY" =~ $regex_room ]]; then
               room_id="${BASH_REMATCH[1]}"
           fi
-          
-          echo "close_message=Moving to ${room_id}!" >> "$GITHUB_OUTPUT"
+
+          if [[ -z "$room_id" ]]; then
+            echo "Room ID cannot be null"
+            exit 1
+
+          echo "room_id=${room_id}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repo
+        id: checkout
+        uses: actions/checkout@v7
+
+      - name: Check if in encouter
+        id: check-encounter
+        run: |
+          if [[ "$(jq '.cleared' state/current.json)" != "true" ]]; then
+            echo "Cannot move whilst in an active encouter"
+            exit 1
+          fi
+
+      - name: Navigate
+        id: navigate
+        env:
+          room_id: ${{ steps.parse.outputs.room_id }}
+        run: |
+          echo "TODO; WiP"
+
+      - name: Commit Edits
+        id: commit
+        if: steps.navigate.conclusion == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/current.json
+          git diff --staged --quiet || git commit -m "moving room"
+          git push
+
+      - name: Report Result
+        id: return
+        if: always()
+        env:
+          PASSED: ${{steps.navigate.conclusion == 'success'}}
+          ACTIVE: ${{steps.check-encounter.conclusion == 'failure'}}
+          ROOM_ID: ${{steps.parse.outputs.room_id}}
+        run: |
+          if [[ "$PASSED" == "true" ]]; then
+            echo "close_message=✅ Moved to room ${ROOM_ID}" >> "$GITHUB_OUTPUT"
+          else if [[ "$ACTIVE" == "true" ]]; then
+            echo "close_message=Cannot move whilst in an active encouter. Defeat all enemies and try again!" >> "$GITHUB_OUTPUT"
+          else
+            echo "close_message=An error occurred. Please check inputs and try again." >> "$GITHUB_OUTPUT"
+          fi
