@@ -75,7 +75,7 @@ jobs:
         run: |
           if [[ "$PASSED" == "true" ]]; then
             echo "close_message=✅ Moved to room ${ROOM_ID}" >> "$GITHUB_OUTPUT"
-          else if [[ "$ACTIVE" == "true" ]]; then
+          elif [[ "$ACTIVE" == "true" ]]; then
             echo "close_message=Cannot move whilst in an active encouter. Defeat all enemies and try again!" >> "$GITHUB_OUTPUT"
           else
             echo "close_message=An error occurred. Please check inputs and try again." >> "$GITHUB_OUTPUT"
