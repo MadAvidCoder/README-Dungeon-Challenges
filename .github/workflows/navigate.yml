@@ -16,7 +16,7 @@ jobs:
   navigate:
     runs-on: ubuntu-latest
     outputs:
-      close_message: ${{ steps.navigate.outputs.close_message }}
+      close_message: ${{ steps.return.outputs.close_message }}
     steps:
       - name: Parse Input
         id: parse
