@@ -1,0 +1,97 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "coordinates": [0, 0],
+      "difficulty": "medium",
+      "name": "a cool name",
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 1,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 2,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "coordinates": [0, 1],
+      "difficulty": "medium",
+      "name": "a cool name",
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 1,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 2,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "coordinates": [0, 2],
+      "difficulty": "medium",
+      "name": "a cool name",
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 1,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 2,
+          "name": "Enemy Name",
+          "challenge": {
+            "type": "trivia",
+            "question": "Q here",
+            "answer": 42,
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
+    }
+  ]
+}
