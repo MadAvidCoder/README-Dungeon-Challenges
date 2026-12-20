@@ -1,12 +1,12 @@
 {
-  "id": 1,
+  "id": 2,
   "coordinates": [
     0,
-    0
+    1
   ],
   "difficulty": "medium",
   "name": "a cool name",
-  "cleared": true,
+  "cleared": false,
   "hostiles": [
     {
       "id": 1,
@@ -15,9 +15,9 @@
         "type": "trivia",
         "question": "Q here",
         "answer": 42,
-        "solved": true
+        "solved": false
       },
-      "defeated": true
+      "defeated": false
     },
     {
       "id": 2,
@@ -26,9 +26,9 @@
         "type": "trivia",
         "question": "Q here",
         "answer": 42,
-        "solved": true
+        "solved": false
       },
-      "defeated": true
+      "defeated": false
     }
   ]
 }
