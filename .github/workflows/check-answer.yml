@@ -106,17 +106,47 @@ jobs:
             echo "correct=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Add XP
+        env:
+          USER_ID: ${{inputs.author}}
+        if: steps.check_answer.outputs.correct == 'true'
+        run: |
+          jq '
+            if any(.users[]; .username == env.USER_ID) then
+              (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 30)
+            else
+                  .users += [{"username": env.USER_ID, "xp": 30}]
+            end 
+          ' state/users.json > tmp.json && mv tmp.json state/users.json
+
       - name: Mark as Defeated
         env:
           HOSTILE_ID: ${{steps.parse.outputs.hostile_id}}
+          USER_ID: ${{inputs.author}}
         id: record_defeat
         if: steps.check_answer.outputs.correct == 'true'
         run: |
           jq '(.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .challenge.solved) = true' state/current.json > tmp.json && mv tmp.json state/current.json
           jq '(.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .defeated) = true' state/current.json > tmp.json && mv tmp.json state/current.json
+          jq '
+            if any(.users[]; .username == env.USER_ID) then
+              (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 20)
+            else
+                  .users += [{"username": env.USER_ID, "xp": 20}]
+            end 
+          ' state/users.json > tmp.json && mv tmp.json state/users.json
+
 
           if [[ "$(jq 'all(.hostiles[]; .defeated == true)' state/current.json)" == "true" ]]; then
             echo "Room completed"
+            jq '
+              if any(.users[]; .username == env.USER_ID) then
+                (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 100)
+              else
+                    .users += [{"username": env.USER_ID, "xp": 100}]
+              end 
+            ' state/users.json > tmp.json && mv tmp.json state/users.json
+
             jq '.cleared = true' state/current.json > tmp.json && mv tmp.json state/current.json
           fi
 
@@ -126,7 +156,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/current.json
+          git add state/current.json state/users.json
           git diff --staged --quiet || git commit -m "record challenge solved"
           git push
 
