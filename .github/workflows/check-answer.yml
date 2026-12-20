@@ -113,7 +113,7 @@ jobs:
         run: |
           jq '
             if any(.users[]; .username == env.USER_ID) then
-              (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 30)
+              (.users[] | select(.username == env.USER_ID) | .xp) |= ((. // 0) + 30)
             else
                   .users += [{"username": env.USER_ID, "xp": 30}]
             end 
@@ -130,7 +130,7 @@ jobs:
           jq '(.hostiles[] | select(.id == (env.HOSTILE_ID | tonumber)) | .defeated) = true' state/current.json > tmp.json && mv tmp.json state/current.json
           jq '
             if any(.users[]; .username == env.USER_ID) then
-              (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 20)
+              (.users[] | select(.username == env.USER_ID) | .xp) |= ((. // 0) + 20)
             else
                   .users += [{"username": env.USER_ID, "xp": 20}]
             end 
@@ -141,7 +141,7 @@ jobs:
             echo "Room completed"
             jq '
               if any(.users[]; .username == env.USER_ID) then
-                (.users[] | select(.username == env.USER_ID) | .xp) |= ((.xp // 0) + 100)
+                (.users[] | select(.username == env.USER_ID) | .xp) |= ((. // 0) + 100)
               else
                     .users += [{"username": env.USER_ID, "xp": 100}]
               end 
