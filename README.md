@@ -24,8 +24,12 @@ Find out more about how this all works over at [its repo](TBA).
 <pre><code>
 </code></pre>
 
+<div align="center">
+
 ~~_Click any room to jump there and view the submitted solutions_~~<br>
 Navigation **LOCKED** due to active encouter
+
+</div>
 
 ## Recent Actions
 
