@@ -79,6 +79,11 @@ jobs:
         run: |
           jq '.rooms[] | select(.id == (env.ROOM_ID | tonumber))' state/rooms.json > state/current.json
 
+      - name: Mark as Visited
+        id: visited
+        run: |
+          jq '.visited = true' state/current.json > tmp.json && mv tmp.json state/current.json
+
       - name: Commit Edits
         id: commit
         if: steps.navigate.conclusion == 'success'

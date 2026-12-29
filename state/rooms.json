@@ -8,7 +8,8 @@
       ],
       "difficulty": "medium",
       "name": "a cool name",
-      "cleared": true,
+      "visited": true,
+      "cleared": false,
       "hostiles": [
         {
           "id": 1,
@@ -42,7 +43,8 @@
       ],
       "difficulty": "medium",
       "name": "a cool name",
-      "cleared": true,
+      "visited": true,
+      "cleared": false,
       "hostiles": [
         {
           "id": 1,
