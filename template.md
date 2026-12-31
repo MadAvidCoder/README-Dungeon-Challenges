@@ -37,4 +37,10 @@ Navigation **LOCKED** due to active encouter
 
 ## The Party
 
+<table>
+<tr>
+<td align="center">
 <!--PARTY_PLACEHOLDER-->
+</td>
+</tr>
+</table>
