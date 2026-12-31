@@ -37,5 +37,4 @@ Navigation **LOCKED** due to active encouter
 
 ## The Party
 
-<!--PARTY_START-->
-<!--PARTY_END-->
+<!--PARTY_PLACEHOLDER-->
