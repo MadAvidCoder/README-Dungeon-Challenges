@@ -20,6 +20,8 @@ jobs:
     outputs:
       close_message: ${{ steps.return.outputs.close_message }}
       update_needed: ${{steps.return.outputs.update}}
+      room_id: ${{steps.parse.outputs.room_id}}
+      generation_needed: ${{steps.visited.outputs.regen}}
     steps:
       - name: Parse Input
         id: parse
@@ -85,7 +87,12 @@ jobs:
       - name: Mark as Visited
         id: visited
         run: |
-          jq '.visited = true' state/current.json > tmp.json && mv tmp.json state/current.json
+          if jq -e '.visited == true' state/current.json; then
+            echo "regen=true" >> "$GITHUB_OUTPUT"  
+          else
+            echo "regen=false" >> "$GITHUB_OUTPUT"  
+            jq '.visited = true' state/current.json > tmp.json && mv tmp.json state/current.json
+          fi
 
       - name: Commit Edits
         id: commit
@@ -120,3 +127,10 @@ jobs:
             echo "close_message=An error occurred. Please check inputs and try again." >> "$GITHUB_OUTPUT"
             echo "update=false" >> "$GITHUB_OUTPUT"  
           fi
+
+  generation:
+    needs: [navigate]
+    if: needs.navigate.outputs.generation_needed == 'true'
+    uses: ./.github/workflows/generate-rooms.yml
+    with:
+      room_id: ${{needs.navigate.outputs.room_id}}

@@ -1,0 +1,60 @@
+name: Generate New Rooms
+on:
+  workflow_call:
+    inputs:
+      room_id:
+        required: true
+        type: string
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v7
+
+      - name: Check Exists
+        env:
+          ROOM_ID: ${{inputs.room_id}}
+        run: |
+          if ! jq -e 'any(.rooms[]; .id == (env.ROOM_ID | tonumber))' state/rooms.json; then
+            echo "Room does not exist"
+            exit 1
+          fi
+
+      - name: Access coordinates
+        id: coords
+        env:
+          ROOM_ID: ${{inputs.room_id}}
+        run: |
+          X=$(jq -r '.rooms[] | select(.id == (env.ROOM_ID | tonumber)) | .coordinates[0]' state/rooms.json)
+          Y=$(jq -r '.rooms[] | select(.id == (env.ROOM_ID | tonumber)) | .coordinates[1]' state/rooms.json)
+
+          echo "x=${X}" >> "$GITHUB_OUTPUT"
+          echo "y=${Y}" >> "$GITHUB_OUTPUT"
+
+      - name: Create Rooms
+        env:
+          X: ${{steps.coords.outputs.x}}
+          Y: ${{steps.coords.outputs.y}}
+        run: |
+          # Above
+          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1)))' state/rooms.json; then
+            echo TODO: create room above
+          fi
+
+          # Below
+          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1)))' state/rooms.json; then
+            echo TODO: create room below
+          fi
+
+          # Left
+          if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) - 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
+            echo TODO: create room left
+          fi
+
+          # Right
+          if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) + 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
+            echo TODO: create room right
+          fi
