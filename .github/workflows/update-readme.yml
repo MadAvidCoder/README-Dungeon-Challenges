@@ -3,6 +3,9 @@ name: Move through Rooms
 on:
   workflow_call:
 
+permissions:
+  contents: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -15,11 +18,13 @@ jobs:
 
       - name: Update Users
         run: |
+          : > tmp.md
           jq -c '.users[]' state/users.json | while read -r record; do
             name=$(echo "$record" | jq -r '.username')
             xp=$(echo "$record" | jq -r '.xp')
             echo -e "- **${name}**: _${xp}XP_\n" >> tmp.md
           done
+          echo tmp.md
           sed -i '/<!--PARTY_PLACEHOLDER-->/{r tmp.md d
             }' README.md
 
