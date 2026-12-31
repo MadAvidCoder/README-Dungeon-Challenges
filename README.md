@@ -22,6 +22,33 @@ Find out more about how this all works over at [its repo](TBA).
 ## Map
 
 <pre><code>
+                    # # # # # # # #                    
+                    #             #                    
+                    #      <a href="https://google.com"><strong>@</strong></a>      #                    
+                    #   CLEARED   #                    
+                    #     2/2     #                    
+                    #             #                    
+                    # # # # # # # #                    
+                          # #                          
+                          # #                          
+                          # #                          
+# # # # # # # #     # # # # # # # #     # # # # # # # #
+#             #     #             #     #             #
+#      <a href="https://google.com"><strong>@</strong></a>      # # # #      <a href="https://google.com"><strong>@</strong></a>      # # # #      <a href="https://google.com"><strong>@</strong></a>      #
+#   UNKNOWN             HOSTILE             UNKNOWN   #
+#     ???     # # # #     0/2     # # # #     ???     #
+#             #     #             #     #             #
+# # # # # # # #     # # # # # # # #     # # # # # # # #
+                          # #                          
+                          # #                          
+                          # #                          
+                    # # # # # # # #                    
+                    #             #                    
+                    #      <a href="https://google.com"><strong>@</strong></a>      #                    
+                    #   UNKNOWN   #                    
+                    #     ???     #                    
+                    #             #                    
+                    # # # # # # # #                    
 </code></pre>
 
 <div align="center">
