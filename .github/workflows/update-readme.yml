@@ -129,7 +129,7 @@ jobs:
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
                   MAP["$x_box,$((y_box+3))"]=" "
-                  for ((i=1;i<6;(i+=2))); do
+                  for ((i=0;i<6;(i+=2))); do
                       MAP["$((x_box-i)),$((y_box+2))"]="#"
                       MAP["$((x_box-i)),$((y_box+4))"]="#"
                   done
@@ -145,7 +145,7 @@ jobs:
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
                   MAP["$((x_box+14)),$((y_box+3))"]=" "
-                  for ((i=1;i<6;(i+=2))); do
+                  for ((i=0;i<6;(i+=2))); do
                       MAP["$((x_box+14+i)),$((y_box+2))"]="#"
                       MAP["$((x_box+14+i)),$((y_box+4))"]="#"
                   done
