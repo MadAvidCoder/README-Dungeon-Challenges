@@ -88,9 +88,9 @@ jobs:
         id: visited
         run: |
           if jq -e '.visited == true' state/current.json; then
-            echo "regen=true" >> "$GITHUB_OUTPUT"  
-          else
             echo "regen=false" >> "$GITHUB_OUTPUT"  
+          else
+            echo "regen=true" >> "$GITHUB_OUTPUT"  
             jq '.visited = true' state/current.json > tmp.json && mv tmp.json state/current.json
           fi
 
