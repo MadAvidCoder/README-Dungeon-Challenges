@@ -1,0 +1,33 @@
+name: Move through Rooms
+
+on:
+  workflow_call:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Replace with template
+        run: cp template.md README.md
+
+      - name: Update Users
+        run: |
+          jq -c '.users[]' state/users.json | while read -r record; do
+            name=$(echo "$record" | jq -r '.username')
+            xp=$(echo "$record" | jq -r '.xp')
+            echo -e "- **${name}**: _${xp}XP_\n" >> tmp.md
+          done
+          sed -i '/<!--PARTY_PLACEHOLDER-->/{r tmp.md d
+            }' README.md
+
+      - name: Commit Edits
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --staged --quiet || git commit -m "update README"
+          git push

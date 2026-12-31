@@ -15,12 +15,15 @@ on:
     outputs:
       close_message:
         value: ${{jobs.check-answer.outputs.close_message}}
+      needs_update:
+        value: ${{jobs.check-answer.outputs.update}}
 
 jobs:
   check-answer:
     runs-on: ubuntu-latest
     outputs:
       close_message: ${{ steps.return.outputs.close_message }}
+      update: ${{steps.return.outputs.update}}
     steps:
       - name: Parse Input
         id: parse
@@ -167,6 +170,8 @@ jobs:
         run: |
           if [[ "$CORRECT" == "true" ]]; then
             echo "close_message=✅ Answer Correct! Hostile is defeated" >> "$GITHUB_OUTPUT"
+            echo "update=true" >> "$GITHUB_OUTPUT"  
           else 
             echo "close_message=❌ Not quite! Try again :)" >> "$GITHUB_OUTPUT"
+            echo "update=false" >> "$GITHUB_OUTPUT"
           fi

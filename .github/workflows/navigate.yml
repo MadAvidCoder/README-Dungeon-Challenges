@@ -11,12 +11,15 @@ on:
     outputs:
       close_message:
         value: ${{ jobs.navigate.outputs.close_message }}
+      needs_update:
+        value: ${{jobs.navigate.outputs.update_needed}}
 
 jobs:
   navigate:
     runs-on: ubuntu-latest
     outputs:
       close_message: ${{ steps.return.outputs.close_message }}
+      update_needed: ${{steps.return.outputs.update}}
     steps:
       - name: Parse Input
         id: parse
@@ -105,10 +108,14 @@ jobs:
         run: |
           if [[ "$PASSED" == "true" ]]; then
             echo "close_message=✅ Moved to room ${ROOM_ID}" >> "$GITHUB_OUTPUT"
+            echo "update=true" >> "$GITHUB_OUTPUT"  
           elif [[ "$ACTIVE" == "true" ]]; then
             echo "close_message=Cannot move whilst in an active encouter. Defeat all enemies and try again!" >> "$GITHUB_OUTPUT"
+            echo "update=false" >> "$GITHUB_OUTPUT"  
           elif [[ "$EXISTS" == "true" ]]; then
             echo "close_message=Room doesn't exist!" >> "$GITHUB_OUTPUT"
+            echo "update=false" >> "$GITHUB_OUTPUT"  
           else
             echo "close_message=An error occurred. Please check inputs and try again." >> "$GITHUB_OUTPUT"
+            echo "update=false" >> "$GITHUB_OUTPUT"  
           fi

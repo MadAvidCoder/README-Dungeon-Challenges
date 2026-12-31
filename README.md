@@ -37,4 +37,5 @@ Navigation **LOCKED** due to active encouter
 
 ## The Party
 
-<!-- Profiles and XP for each person joined -->
+<!--PARTY_START-->
+<!--PARTY_END-->
