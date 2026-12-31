@@ -41,20 +41,56 @@ jobs:
         run: |
           # Above
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1))' state/rooms.json; then
-            echo TODO: create room above
+            id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
+            jq '.rooms += [{
+              id: env.id,
+              coordinates: [(env.X | tonumber), ((env.Y | tonumber) - 1)],
+              difficulty: "medium",
+              name: "TBA",
+              visited: false,
+              cleared: false,
+              hostiles: []
+            }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Below
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1))' state/rooms.json; then
-            echo TODO: create room below
+            id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
+            jq '.rooms += [{
+              id: env.id,
+              coordinates: [(env.X | tonumber), ((env.Y | tonumber) + 1)],
+              difficulty: "medium",
+              name: "TBA",
+              visited: false,
+              cleared: false,
+              hostiles: []
+            }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Left
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) - 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
-            echo TODO: create room left
+            id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
+            jq '.rooms += [{
+              id: env.id,
+              coordinates: [((env.X | tonumber) - 1), (env.Y | tonumber)],
+              difficulty: "medium",
+              name: "TBA",
+              visited: false,
+              cleared: false,
+              hostiles: []
+            }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Right
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) + 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
-            echo TODO: create room right
+            id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
+            jq '.rooms += [{
+              id: env.id,
+              coordinates: [((env.X | tonumber) + 1), (env.Y | tonumber)],
+              difficulty: "medium",
+              name: "TBA",
+              visited: false,
+              cleared: false,
+              hostiles: []
+            }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
