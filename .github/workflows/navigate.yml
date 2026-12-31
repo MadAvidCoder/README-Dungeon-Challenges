@@ -86,12 +86,15 @@ jobs:
 
       - name: Mark as Visited
         id: visited
+        env:
+          ROOM_ID: ${{ steps.parse.outputs.room_id }}
         run: |
           if jq -e '.visited == true' state/current.json; then
             echo "regen=false" >> "$GITHUB_OUTPUT"  
           else
             echo "regen=true" >> "$GITHUB_OUTPUT"  
             jq '.visited = true' state/current.json > tmp.json && mv tmp.json state/current.json
+            jq '(.rooms[] | select(.id == (env.ROOM_ID | tonumber)) | .visited) = true' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
       - name: Commit Edits
