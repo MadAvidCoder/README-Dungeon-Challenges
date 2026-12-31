@@ -42,8 +42,8 @@ jobs:
           # Above
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1))' state/rooms.json; then
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq '.rooms += [{
-              id: env.id,
+            jq --argjson id "$id" '.rooms += [{
+              id: $id,
               coordinates: [(env.X | tonumber), ((env.Y | tonumber) - 1)],
               difficulty: "medium",
               name: "TBA",
@@ -56,8 +56,8 @@ jobs:
           # Below
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1))' state/rooms.json; then
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq '.rooms += [{
-              id: env.id,
+            jq --argjson id "$id" '.rooms += [{
+              id: $id,
               coordinates: [(env.X | tonumber), ((env.Y | tonumber) + 1)],
               difficulty: "medium",
               name: "TBA",
@@ -70,8 +70,8 @@ jobs:
           # Left
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) - 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq '.rooms += [{
-              id: env.id,
+            jq --argjson id "$id" '.rooms += [{
+              id: $id,
               coordinates: [((env.X | tonumber) - 1), (env.Y | tonumber)],
               difficulty: "medium",
               name: "TBA",
@@ -84,8 +84,8 @@ jobs:
           # Right
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) + 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq '.rooms += [{
-              id: env.id,
+            jq --argjson id "$id" '.rooms += [{
+              id: $id,
               coordinates: [((env.X | tonumber) + 1), (env.Y | tonumber)],
               difficulty: "medium",
               name: "TBA",
