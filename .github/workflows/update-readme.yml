@@ -1,4 +1,4 @@
-name: Move through Rooms
+name: Render README from stored state
 
 on:
   workflow_call:
@@ -50,6 +50,147 @@ jobs:
           DIFFICULTY=$(jq -r '.difficulty' state/current.json)
           DIFFICULTY=${DIFFICULTY^^}
           sed -i "s/??DIFFICULTY_PLACEHOLDER??/$DIFFICULTY/g" README.md
+
+      - name: Render Map
+        run: |
+          declare -A MAP
+          declare -A ROOMS
+
+          MIN_X=0
+          MAX_X=0
+          MIN_Y=0
+          MAX_Y=0
+
+          while read -r id x y visited cleared total defeated; do
+              ROOMS["$x,$y"]=1
+
+              x_box=$((x * 20))
+              y_box=$((y * 10))
+
+              # tb
+              for ((i=0; i<15; i++)); do
+                  MAP["$((x_box+i)),$y_box"]="#"
+                  MAP["$((x_box+i)),$((y_box+6))"]="#"
+              done
+
+              # lr
+              for ((i=0; i<7; i++)); do
+                  MAP["$x_box,$((y_box+i))"]="#"
+                  MAP["$((x_box+14)),$((y_box+i))"]="#"
+              done
+
+
+              # iff unknown
+              if [[ $visited == false ]]; then
+                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
+                  
+                  MAP["$((x_box+4)),$((y_box+3))"]="U"
+                  MAP["$((x_box+5)),$((y_box+3))"]="N"
+                  MAP["$((x_box+6)),$((y_box+3))"]="K"
+                  MAP["$((x_box+7)),$((y_box+3))"]="N"
+                  MAP["$((x_box+8)),$((y_box+3))"]="O"
+                  MAP["$((x_box+9)),$((y_box+3))"]="W"
+                  MAP["$((x_box+10)),$((y_box+3))"]="N"
+
+                  MAP["$((x_box+6)),$((y_box+4))"]="?"
+                  MAP["$((x_box+7)),$((y_box+4))"]="?"
+                  MAP["$((x_box+8)),$((y_box+4))"]="?"
+                  
+              elif [[ $cleared == false ]]; then
+                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
+
+                  MAP["$((x_box+4)),$((y_box+3))"]="D"
+                  MAP["$((x_box+5)),$((y_box+3))"]="A"
+                  MAP["$((x_box+6)),$((y_box+3))"]="N"
+                  MAP["$((x_box+7)),$((y_box+3))"]="G"
+                  MAP["$((x_box+8)),$((y_box+3))"]="E"
+                  MAP["$((x_box+9)),$((y_box+3))"]="R"
+                  MAP["$((x_box+10)),$((y_box+3))"]="!"
+
+                  MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
+                  MAP["$((x_box+7)),$((y_box+4))"]="/"
+                  MAP["$((x_box+8)),$((y_box+4))"]="$total"
+              else
+                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
+
+                  MAP["$((x_box+4)),$((y_box+3))"]="C"
+                  MAP["$((x_box+5)),$((y_box+3))"]="L"
+                  MAP["$((x_box+6)),$((y_box+3))"]="E"
+                  MAP["$((x_box+7)),$((y_box+3))"]="A"
+                  MAP["$((x_box+8)),$((y_box+3))"]="R"
+                  MAP["$((x_box+9)),$((y_box+3))"]="E"
+                  MAP["$((x_box+10)),$((y_box+3))"]="D"
+
+                  MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
+                  MAP["$((x_box+7)),$((y_box+4))"]="/"
+                  MAP["$((x_box+8)),$((y_box+4))"]="$total"
+              fi
+
+              # check passage bridge
+              if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
+                  MAP["$x_box,$((y_box+3))"]=" "
+                  for ((i=1;i<6;i++)); do
+                      MAP["$((x_box-i)),$((y_box+2))"]="#"
+                      MAP["$((x_box-i)),$((y_box+4))"]="#"
+                  done
+                  MAP["$((x_box-6)),$((y_box+3))"]=" "
+              fi
+              if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
+                  MAP["$((x_box+7)),$y_box"]=" "
+                  for ((i=1;i<4;i++)); do
+                      MAP["$((x_box+8)),$((y_box-i))"]="#"
+                      MAP["$((x_box+6)),$((y_box-i))"]="#"
+                  done
+                  MAP["$((x_box+7)),$((y_box-4))"]=" "
+              fi
+              if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
+                  MAP["$((x_box+14)),$((y_box+3))"]=" "
+                  for ((i=1;i<6;i++)); do
+                      MAP["$((x_box+14+i)),$((y_box+2))"]="#"
+                      MAP["$((x_box+14+i)),$((y_box+4))"]="#"
+                  done
+                  MAP["$((x_box+20)),$((y_box+3))"]=" "
+              fi
+              if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
+                  MAP["$((x_box+7)),$((y_box+6))"]=" "
+                  for ((i=1;i<4;i++)); do
+                      MAP["$((x_box+8)),$((y_box+6+i))"]="#"
+                      MAP["$((x_box+6)),$((y_box+6+i))"]="#"
+                  done
+                  MAP["$((x_box+7)),$((y_box+10))"]=" "
+              fi
+
+              # udpate limits for later rendeirng
+              if [[ "$((x_box))" -lt "$MIN_X" ]]; then
+                  MIN_X=$x_box
+              fi
+              if [[ "$((x_box+14))" -gt "$MAX_X" ]]; then
+                  MAX_X=$((x_box+14))
+              fi
+              if [[ "$((y_box))" -lt "$MIN_Y" ]]; then
+                  MIN_Y=$y_box
+              fi
+              if [[ "$((y_box+6))" -gt "$MAX_Y" ]]; then
+                  MAX_Y=$((y_box+6))
+              fi
+          done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' rooms.json)
+
+          {
+              for ((y=MIN_Y; y<(MAX_Y+1); y++)); do
+                  line=""
+
+                  for ((x=MIN_X; x<(MAX_X+1); x++)); do
+                      line+="${MAP[$x,$y]:- }"
+                  done
+
+                  echo "$line"
+              done
+          } > map.md
+
+          sed -i '/??MAP_PLACEHOLDER??/{
+              r map.md
+              d
+          }' README.md
 
       - name: Commit Edits
         id: commit

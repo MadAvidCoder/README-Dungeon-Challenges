@@ -22,6 +22,7 @@ Find out more about how this all works over at [its repo](TBA).
 ## Map
 
 <pre><code>
+??MAP_PLACEHOLDER??
 </code></pre>
 
 <div align="center">

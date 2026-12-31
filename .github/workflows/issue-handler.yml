@@ -8,6 +8,10 @@ permissions:
   issues: write
   contents: write
 
+concurrency:
+  group: all
+  queue: max
+
 jobs:
   check-answer:
     if: github.event.issue.labels[0] != null && github.event.issue.labels[0].name == 'action.answer' && github.event.issue.labels[1] == null
