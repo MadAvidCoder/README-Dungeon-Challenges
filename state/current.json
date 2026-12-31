@@ -1,10 +1,10 @@
 {
-  "id": 2,
+  "id": 1,
   "coordinates": [
     0,
-    1
+    0
   ],
-  "difficulty": "easy",
+  "difficulty": "medium",
   "name": "a cool name",
   "visited": true,
   "cleared": true,
