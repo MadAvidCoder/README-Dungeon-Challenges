@@ -22,8 +22,9 @@ jobs:
           jq -c '.users[]' state/users.json | while read -r record; do
             name=$(echo "$record" | jq -r '.username')
             xp=$(echo "$record" | jq -r '.xp')
-            echo -e "<img src="https://wsrv.nl/?url=github.com/${name}.png?w=80&h=80&mask=circle&fit=cover&maxage=1w"><br><b>${name}</b><br>${xp}XP" >> tmp.md
+            echo -e "<img src="https://wsrv.nl/?url=github.com/${name}.png?w=80&h=80&mask=circle&fit=cover&maxage=1w"><br><b>${name}</b><br>${xp}XP\n" >> tmp.md
           done
+          cat tmp.md
           sed -i '/<!--PARTY_PLACEHOLDER-->/{
           r tmp.md
           d
