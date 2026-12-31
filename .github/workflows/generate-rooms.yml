@@ -40,12 +40,12 @@ jobs:
           Y: ${{steps.coords.outputs.y}}
         run: |
           # Above
-          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1)))' state/rooms.json; then
+          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1))' state/rooms.json; then
             echo TODO: create room above
           fi
 
           # Below
-          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1)))' state/rooms.json; then
+          if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1))' state/rooms.json; then
             echo TODO: create room below
           fi
 
