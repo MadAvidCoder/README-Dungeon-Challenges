@@ -173,7 +173,7 @@ jobs:
               if [[ "$((y_box+6))" -gt "$MAX_Y" ]]; then
                   MAX_Y=$((y_box+6))
               fi
-          done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' rooms.json)
+          done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' state/rooms.json)
 
           {
               for ((y=MIN_Y; y<(MAX_Y+1); y++)); do
