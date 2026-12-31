@@ -79,11 +79,14 @@ jobs:
                   MAP["$((x_box+14)),$((y_box+i))"]="#"
               done
 
+              MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+
+              MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
+              MAP["$((x_box+7)),$((y_box+4))"]="/"
+              MAP["$((x_box+8)),$((y_box+4))"]="$total"
 
               # iff unknown
               if [[ $visited == false ]]; then
-                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
-                  
                   MAP["$((x_box+4)),$((y_box+3))"]="U"
                   MAP["$((x_box+5)),$((y_box+3))"]="N"
                   MAP["$((x_box+6)),$((y_box+3))"]="K"
@@ -95,10 +98,7 @@ jobs:
                   MAP["$((x_box+6)),$((y_box+4))"]="?"
                   MAP["$((x_box+7)),$((y_box+4))"]="?"
                   MAP["$((x_box+8)),$((y_box+4))"]="?"
-                  
               elif [[ $cleared == false ]]; then
-                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
-
                   MAP["$((x_box+4)),$((y_box+3))"]="H"
                   MAP["$((x_box+5)),$((y_box+3))"]="O"
                   MAP["$((x_box+6)),$((y_box+3))"]="S"
@@ -106,13 +106,7 @@ jobs:
                   MAP["$((x_box+8)),$((y_box+3))"]="I"
                   MAP["$((x_box+9)),$((y_box+3))"]="L"
                   MAP["$((x_box+10)),$((y_box+3))"]="E"
-
-                  MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
-                  MAP["$((x_box+7)),$((y_box+4))"]="/"
-                  MAP["$((x_box+8)),$((y_box+4))"]="$total"
               else
-                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
-
                   MAP["$((x_box+4)),$((y_box+3))"]="C"
                   MAP["$((x_box+5)),$((y_box+3))"]="L"
                   MAP["$((x_box+6)),$((y_box+3))"]="E"
@@ -120,10 +114,6 @@ jobs:
                   MAP["$((x_box+8)),$((y_box+3))"]="R"
                   MAP["$((x_box+9)),$((y_box+3))"]="E"
                   MAP["$((x_box+10)),$((y_box+3))"]="D"
-
-                  MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
-                  MAP["$((x_box+7)),$((y_box+4))"]="/"
-                  MAP["$((x_box+8)),$((y_box+4))"]="$total"
               fi
 
               # check passage bridge
