@@ -13,7 +13,7 @@ Find out more about how this all works over at [its repo](TBA).
 
 <!-- Selected room image, using ffmpeg image overlaying from a premade set of assets keeping it gh actions only i think -->
 <div>
-<img alt="Static Badge" src="https://img.shields.io/badge/DIFFICULTY-Medium-orange?style=for-the-badge" height="16"> 
+<img alt="Static Badge" src="https://img.shields.io/badge/DIFFICULTY-??DIFFICULTY_PLACEHOLDER??-orange?style=for-the-badge" height="16"> 
 <img alt="Static Badge" src="https://img.shields.io/badge/ROOM_TYPE-Combat-pink?style=for-the-badge" height="16">
 <img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-??HOSTILE_COUNT_PLACEHOLDER??-red?style=for-the-badge" height="16">
 <img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-??DEFEATED_COUNT_PLACEHOLDER??%2F??HOSTILE_COUNT_PLACEHOLDER??-purple?style=for-the-badge" height="16">
