@@ -1,8 +1,8 @@
 {
-  "id": 1,
+  "id": 2,
   "coordinates": [
     0,
-    0
+    1
   ],
   "difficulty": "medium",
   "name": "a cool name",
