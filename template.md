@@ -15,8 +15,8 @@ Find out more about how this all works over at [its repo](TBA).
 <div>
 <img alt="Static Badge" src="https://img.shields.io/badge/DIFFICULTY-Medium-orange?style=for-the-badge" height="16"> 
 <img alt="Static Badge" src="https://img.shields.io/badge/ROOM_TYPE-Combat-pink?style=for-the-badge" height="16">
-<img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-3-red?style=for-the-badge" height="16">
-<img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-2%2F3-purple?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-??HOSTILE_COUNT_PLACEHOLDER??-red?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-??DEFEATED_COUNT_PLACEHOLDER??%2F??HOSTILE_COUNT_PLACEHOLDER??-purple?style=for-the-badge" height="16">
 </div>
 
 ## Map
@@ -40,7 +40,7 @@ Navigation **LOCKED** due to active encouter
 <table>
 <tr>
 <td align="center">
-<!--PARTY_PLACEHOLDER-->
+??PARTY_PLACEHOLDER??
 </td>
 </tr>
 </table>
