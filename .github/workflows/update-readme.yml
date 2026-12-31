@@ -28,7 +28,6 @@ jobs:
           r tmp.md
           d
           }' README.md
-          cat README.md
 
       - name: Commit Edits
         id: commit
