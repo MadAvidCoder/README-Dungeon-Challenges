@@ -15,8 +15,8 @@ Find out more about how this all works over at [its repo](TBA).
 <div>
 <img alt="Static Badge" src="https://img.shields.io/badge/DIFFICULTY-Medium-orange?style=for-the-badge" height="16"> 
 <img alt="Static Badge" src="https://img.shields.io/badge/ROOM_TYPE-Combat-pink?style=for-the-badge" height="16">
-<img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-3-red?style=for-the-badge" height="16">
-<img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-2%2F3-purple?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/HOSTILES-2-red?style=for-the-badge" height="16">
+<img alt="Static Badge" src="https://img.shields.io/badge/DEFEATED-2%2F2-purple?style=for-the-badge" height="16">
 </div>
 
 ## Map
