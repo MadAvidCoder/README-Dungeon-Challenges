@@ -43,8 +43,8 @@
       ],
       "difficulty": "easy",
       "name": "a cool name",
-      "visited": true,
-      "cleared": true,
+      "visited": false,
+      "cleared": false,
       "hostiles": [
         {
           "id": 1,
@@ -53,9 +53,9 @@
             "type": "trivia",
             "question": "Q here",
             "answer": 42,
-            "solved": true
+            "solved": false
           },
-          "defeated": true
+          "defeated": false
         },
         {
           "id": 2,
@@ -64,9 +64,9 @@
             "type": "trivia",
             "question": "Q here",
             "answer": 42,
-            "solved": true
+            "solved": false
           },
-          "defeated": true
+          "defeated": false
         }
       ]
     }
