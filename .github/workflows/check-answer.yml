@@ -112,6 +112,7 @@ jobs:
       - name: Add XP
         env:
           USER_ID: ${{inputs.author}}
+        id: xp_add
         if: steps.check_answer.outputs.correct == 'true'
         run: |
           jq '
@@ -121,6 +122,11 @@ jobs:
                   .users += [{"username": env.USER_ID, "xp": 30}]
             end 
           ' state/users.json > tmp.json && mv tmp.json state/users.json
+
+      - name: Sort Users
+        if: steps.xp_add.conclusion == 'success'
+        run: |
+          jq '.users |= sort_by(.xp) | .users |= reverse' state/users.json > tmp.json && mv tmp.json state/users.json
 
       - name: Mark as Defeated
         env:
