@@ -43,7 +43,7 @@
       ],
       "difficulty": "easy",
       "name": "a cool name",
-      "visited": false,
+      "visited": true,
       "cleared": false,
       "hostiles": [
         {
