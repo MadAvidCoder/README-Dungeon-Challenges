@@ -69,6 +69,42 @@
           "defeated": false
         }
       ]
+    },
+    {
+      "id": 3,
+      "coordinates": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": []
+    },
+    {
+      "id": 4,
+      "coordinates": [
+        -1,
+        1
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": []
+    },
+    {
+      "id": 5,
+      "coordinates": [
+        1,
+        1
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": []
     }
   ]
 }
