@@ -9,7 +9,7 @@
       "difficulty": "medium",
       "name": "a cool name",
       "visited": true,
-      "cleared": false,
+      "cleared": true,
       "hostiles": [
         {
           "id": 1,
