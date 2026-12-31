@@ -68,7 +68,7 @@ jobs:
               y_box=$((y * 10))
 
               # tb
-              for ((i=0; i<15; i++)); do
+              for ((i=0; i<15; (i+=2))); do
                   MAP["$((x_box+i)),$y_box"]="#"
                   MAP["$((x_box+i)),$((y_box+6))"]="#"
               done
@@ -99,13 +99,13 @@ jobs:
               elif [[ $cleared == false ]]; then
                   MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://google.com\"><strong>@</strong></a>"
 
-                  MAP["$((x_box+4)),$((y_box+3))"]="E"
-                  MAP["$((x_box+5)),$((y_box+3))"]="N"
-                  MAP["$((x_box+6)),$((y_box+3))"]="G"
-                  MAP["$((x_box+7)),$((y_box+3))"]="A"
-                  MAP["$((x_box+8)),$((y_box+3))"]="G"
-                  MAP["$((x_box+9)),$((y_box+3))"]="E"
-                  MAP["$((x_box+10)),$((y_box+3))"]="D"
+                  MAP["$((x_box+4)),$((y_box+3))"]="H"
+                  MAP["$((x_box+5)),$((y_box+3))"]="O"
+                  MAP["$((x_box+6)),$((y_box+3))"]="S"
+                  MAP["$((x_box+7)),$((y_box+3))"]="T"
+                  MAP["$((x_box+8)),$((y_box+3))"]="I"
+                  MAP["$((x_box+9)),$((y_box+3))"]="L"
+                  MAP["$((x_box+10)),$((y_box+3))"]="E"
 
                   MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
                   MAP["$((x_box+7)),$((y_box+4))"]="/"
@@ -129,7 +129,7 @@ jobs:
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
                   MAP["$x_box,$((y_box+3))"]=" "
-                  for ((i=1;i<6;i++)); do
+                  for ((i=1;i<6;(i+=2))); do
                       MAP["$((x_box-i)),$((y_box+2))"]="#"
                       MAP["$((x_box-i)),$((y_box+4))"]="#"
                   done
@@ -145,7 +145,7 @@ jobs:
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
                   MAP["$((x_box+14)),$((y_box+3))"]=" "
-                  for ((i=1;i<6;i++)); do
+                  for ((i=1;i<6;(i+=2))); do
                       MAP["$((x_box+14+i)),$((y_box+2))"]="#"
                       MAP["$((x_box+14+i)),$((y_box+4))"]="#"
                   done
