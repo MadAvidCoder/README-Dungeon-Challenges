@@ -40,6 +40,8 @@ Navigation **LOCKED** due to active encouter
 <table>
 <tr>
 <td align="center">
+<img src='https://wsrv.nl/?url=github.com/MadAvidCoder.png?w=80&h=80&mask=circle&fit=cover&maxage=1w'><br><b>MadAvidCoder</b><br>600XP
+
 </td>
 </tr>
 </table>
