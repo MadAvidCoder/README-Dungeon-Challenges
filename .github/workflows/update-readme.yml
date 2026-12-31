@@ -24,7 +24,7 @@ jobs:
             xp=$(echo "$record" | jq -r '.xp')
             echo -e "- **${name}**: _${xp}XP_\n" >> tmp.md
           done
-          echo tmp.md
+          cat tmp.md
           sed -i '/<!--PARTY_PLACEHOLDER-->/{r tmp.md d
             }' README.md
 
