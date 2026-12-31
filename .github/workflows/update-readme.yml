@@ -41,7 +41,7 @@ jobs:
 
       - name: Update Difficulty
         run: |
-          DIFFICULTY=$(jq '.difficulty' state/current.json)
+          DIFFICULTY=$(jq -r '.difficulty' state/current.json)
           DIFFICULTY=${DIFFICULTY^^}
           sed -i "s/??DIFFICULTY_PLACEHOLDER??/$DIFFICULTY/g" README.md
 
