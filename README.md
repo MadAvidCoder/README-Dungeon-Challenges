@@ -37,5 +37,9 @@ Navigation **LOCKED** due to active encouter
 
 ## The Party
 
-- **MadAvidCoder**: _600XP_
-
+<table>
+<tr>
+<td align="center">
+</td>
+</tr>
+</table>
