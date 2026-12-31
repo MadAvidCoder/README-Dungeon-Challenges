@@ -26,7 +26,7 @@ jobs:
   update-readme:
     uses: ./.github/workflows/update-readme.yml
     needs: [check-answer, navigate]
-    if: needs.check-answer.outputs.needs_update == true || needs.navigate.outputs.needs_update == true
+    if: needs.check-answer.outputs.needs_update || needs.navigate.outputs.needs_update
 
   close:
     runs-on: ubuntu-latest
