@@ -163,8 +163,8 @@ jobs:
                   MAP["$((x_box+i)),$((y_box+6))"]="$WALL_CHAR"
               done
               for ((i=0; i<7; i++)); do
-                  MAP["$x_box,$((y_box+i))"]="#"
-                  MAP["$((x_box+14)),$((y_box+i))"]="#"
+                  MAP["$x_box,$((y_box+i))"]="$WALL_CHAR"
+                  MAP["$((x_box+14)),$((y_box+i))"]="$WALL_CHAR"
               done
 
               if [[ "$((x_box))" -lt "$MIN_X" ]]; then
