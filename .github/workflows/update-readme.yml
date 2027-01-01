@@ -143,7 +143,7 @@ jobs:
                   done
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
-                  MAP["$((x_box+7)),$((y_box+6))"]=" "
+                  for ((i=1;i<4;i++)); do
                       MAP["$((x_box+8)),$((y_box+6+i))"]="#"
                       MAP["$((x_box+6)),$((y_box+6+i))"]="#"
                   done
