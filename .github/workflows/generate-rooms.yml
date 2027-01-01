@@ -47,57 +47,65 @@ jobs:
         run: |
           # Above
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) - 1))' state/rooms.json; then
+            hostile_count=$((RANDOM % 4) + 1)
+            hostiles=$(jq -c '.hostiles[]' | shuf -n "$hostile_count" | jq -s '.' )
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq --argjson id "$id" '.rooms += [{
+            jq --argjson id "$id" --argjson h "$hostiles" '.rooms += [{
               id: $id,
               coordinates: [(env.X | tonumber), ((env.Y | tonumber) - 1)],
               difficulty: "medium",
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: []
+              hostiles: h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Below
           if ! jq -e '.rooms | any(.coordinates[0] == (env.X | tonumber) and .coordinates[1] == ((env.Y | tonumber) + 1))' state/rooms.json; then
+            hostile_count=$((RANDOM % 4) + 1)
+            hostiles=$(jq -c '.hostiles[]' | shuf -n "$hostile_count" | jq -s '.' )
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq --argjson id "$id" '.rooms += [{
+            jq --argjson id "$id" --argjson h "$hostiles" '.rooms += [{
               id: $id,
               coordinates: [(env.X | tonumber), ((env.Y | tonumber) + 1)],
               difficulty: "medium",
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: []
+              hostiles: h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Left
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) - 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
+            hostile_count=$((RANDOM % 4) + 1)
+            hostiles=$(jq -c '.hostiles[]' | shuf -n "$hostile_count" | jq -s '.' )
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq --argjson id "$id" '.rooms += [{
+            jq --argjson id "$id" --argjson h "$hostiles" '.rooms += [{
               id: $id,
               coordinates: [((env.X | tonumber) - 1), (env.Y | tonumber)],
               difficulty: "medium",
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: []
+              hostiles: h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
           # Right
           if ! jq -e '.rooms | any(.coordinates[0] == ((env.X | tonumber) + 1) and .coordinates[1] == (env.Y | tonumber))' state/rooms.json; then
+            hostile_count=$((RANDOM % 4) + 1)
+            hostiles=$(jq -c '.hostiles[]' | shuf -n "$hostile_count" | jq -s '.' )
             id=$(jq -r '.rooms | max_by(.id) | .id + 1' state/rooms.json)
-            jq --argjson id "$id" '.rooms += [{
+            jq --argjson id "$id" --argjson h "$hostiles" '.rooms += [{
               id: $id,
               coordinates: [((env.X | tonumber) + 1), (env.Y | tonumber)],
               difficulty: "medium",
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: []
+              hostiles: h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 

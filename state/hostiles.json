@@ -1,0 +1,334 @@
+{
+  "hostiles": [
+    {
+      "id": 1,
+      "name": "Segmentation Fault",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the average time complexity of hash table lookup?",
+        "answer": "O(1)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 2,
+      "name": "The Recursive Horror",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the maximum recursion depth of a function that calls itself once per element in an array of length n, before reaching its base case?",
+        "answer": "O(n)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 3,
+      "name": "Null Pointer Wraith",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which data structure follows the LIFO principle?",
+        "answer": "Stack",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 4,
+      "name": "Binary Searcher",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the worst-case time complexity of binary search on a sorted array?",
+        "answer": "O(log n)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 5,
+      "name": "Heap Construct",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the time complexity of inserting an element into a binary min-heap?",
+        "answer": "O(log n)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 6,
+      "name": "Race Condition",
+      "challenge": {
+        "type": "trivia",
+        "question": "What type of programming error occurs when the result depends on the unpredictable timing of concurrent operations?",
+        "answer": "Race condition",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 7,
+      "name": "The Deadlock",
+      "challenge": {
+        "type": "trivia",
+        "question": "What operating system concept describes two or more processes permanently waiting for resources held by each other?",
+        "answer": "Deadlock",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 8,
+      "name": "Pointer Phantom",
+      "challenge": {
+        "type": "trivia",
+        "question": "In C, what does the address-of operator return?",
+        "answer": "Memory address",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 9,
+      "name": "The Graph Keeper",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which graph traversal algorithm uses a queue?",
+        "answer": "BFS",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 10,
+      "name": "Depth First Demon",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which graph traversal algorithm typically uses a stack?",
+        "answer": "DFS",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 11,
+      "name": "The Big O Ogre",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the time complexity of merge sort in the worst case?",
+        "answer": "O(n log n)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 12,
+      "name": "QuickSort Revenant",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the worst-case time complexity of quicksort?",
+        "answer": "O(n^2)",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 13,
+      "name": "The Cache Goblin",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the name of the principle stating that recently accessed data is likely to be accessed again soon?",
+        "answer": "Temporal locality",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 14,
+      "name": "Protocol Knight",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which transport-layer protocol provides reliable, ordered delivery of data?",
+        "answer": "TCP",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 15,
+      "name": "The Datagram",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which transport-layer protocol does not guarantee delivery or ordering?",
+        "answer": "UDP",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 16,
+      "name": "DNS Banshee",
+      "challenge": {
+        "type": "trivia",
+        "question": "What does DNS primarily translate domain names into?",
+        "answer": "IP addresses",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 17,
+      "name": "The Commit Reaper",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which Git command creates a new commit from staged changes?",
+        "answer": "git commit",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 18,
+      "name": "Merge Conflict",
+      "challenge": {
+        "type": "trivia",
+        "question": "What Git operation combines changes from one branch into another?",
+        "answer": "Merge",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 19,
+      "name": "The Container",
+      "challenge": {
+        "type": "trivia",
+        "question": "What Linux kernel feature allows processes to have isolated views of system resources?",
+        "answer": "Namespaces",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 20,
+      "name": "Garbage Collector",
+      "challenge": {
+        "type": "trivia",
+        "question": "What garbage collection technique identifies objects reachable from a set of starting references?",
+        "answer": "Mark and sweep",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 21,
+      "name": "The Hash Phantom",
+      "challenge": {
+        "type": "trivia",
+        "question": "What property should a cryptographic hash function make computationally infeasible?",
+        "answer": "Finding collisions",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 22,
+      "name": "The Semaphore",
+      "challenge": {
+        "type": "trivia",
+        "question": "What concurrency primitive controls access to a shared resource using a counter?",
+        "answer": "Semaphore",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 23,
+      "name": "The Trie Keeper",
+      "challenge": {
+        "type": "trivia",
+        "question": "Which tree data structure is commonly used for efficient prefix searches over strings?",
+        "answer": "Trie",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 24,
+      "name": "The Dynamic Warden",
+      "challenge": {
+        "type": "trivia",
+        "question": "What algorithmic technique solves problems by storing results of overlapping subproblems?",
+        "answer": "Dynamic programming",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 25,
+      "name": "The Greedy Mimic",
+      "challenge": {
+        "type": "trivia",
+        "question": "What algorithmic strategy makes the locally optimal choice at each step?",
+        "answer": "Greedy algorithm",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 26,
+      "name": "The Invariant",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is a condition that remains true throughout the execution of an algorithm called?",
+        "answer": "Invariant",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 27,
+      "name": "The Bit Flipper",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the decimal value of the binary number 101101?",
+        "answer": 45,
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 28,
+      "name": "The XOR Spectre",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the result of the bitwise XOR operation 1010 XOR 1100, in binary?",
+        "answer": "0110",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 29,
+      "name": "The Stack Overflow",
+      "challenge": {
+        "type": "trivia",
+        "question": "What is the name of the programming paradigm where functions are treated as values and side effects are minimised?",
+        "answer": "Functional programming",
+        "solved": false
+      },
+      "defeated": false
+    },
+    {
+      "id": 30,
+      "name": "The Halting Horror",
+      "challenge": {
+        "type": "trivia",
+        "question": "What famous problem asks whether an arbitrary program will eventually halt or run forever?",
+        "answer": "Halting problem",
+        "solved": false
+      },
+      "defeated": false
+    }
+  ]
+}

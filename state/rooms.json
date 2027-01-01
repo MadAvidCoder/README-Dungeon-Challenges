@@ -2,10 +2,7 @@
   "rooms": [
     {
       "id": 1,
-      "coordinates": [
-        0,
-        0
-      ],
+      "coordinates": [0, 0],
       "difficulty": "medium",
       "name": "a cool name",
       "visited": true,
@@ -37,13 +34,10 @@
     },
     {
       "id": 2,
-      "coordinates": [
-        0,
-        1
-      ],
+      "coordinates": [0, 1],
       "difficulty": "easy",
       "name": "a cool name",
-      "visited": true,
+      "visited": false,
       "cleared": false,
       "hostiles": [
         {
@@ -69,42 +63,6 @@
           "defeated": false
         }
       ]
-    },
-    {
-      "id": 3,
-      "coordinates": [
-        0,
-        2
-      ],
-      "difficulty": "medium",
-      "name": "TBA",
-      "visited": false,
-      "cleared": false,
-      "hostiles": []
-    },
-    {
-      "id": 4,
-      "coordinates": [
-        -1,
-        1
-      ],
-      "difficulty": "medium",
-      "name": "TBA",
-      "visited": false,
-      "cleared": false,
-      "hostiles": []
-    },
-    {
-      "id": 5,
-      "coordinates": [
-        1,
-        1
-      ],
-      "difficulty": "medium",
-      "name": "TBA",
-      "visited": false,
-      "cleared": false,
-      "hostiles": []
     }
   ]
 }
