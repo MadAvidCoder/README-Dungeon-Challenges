@@ -157,19 +157,16 @@ jobs:
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
               fi
 
-              # tb
+              # walsl
               for ((i=0; i<15; (i+=2))); do
-                  MAP["$((x_box+i)),$y_box"]="#"
-                  MAP["$((x_box+i)),$((y_box+6))"]="#"
+                  MAP["$((x_box+i)),$y_box"]="$WALL_CHAR"
+                  MAP["$((x_box+i)),$((y_box+6))"]="$WALL_CHAR"
               done
-
-              # lr
               for ((i=0; i<7; i++)); do
                   MAP["$x_box,$((y_box+i))"]="#"
                   MAP["$((x_box+14)),$((y_box+i))"]="#"
               done
 
-              # udpate limits for later rendeirng
               if [[ "$((x_box))" -lt "$MIN_X" ]]; then
                   MIN_X=$x_box
               fi
@@ -184,6 +181,7 @@ jobs:
               fi
           done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' state/rooms.json)
 
+          # render  into file
           {
               for ((y=MIN_Y; y<(MAX_Y+1); y++)); do
                   line=""
@@ -196,6 +194,7 @@ jobs:
               done
           } > map.md
 
+          #sed
           sed -i '/??MAP_PLACEHOLDER??/{
               r map.md
               d
