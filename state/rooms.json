@@ -2,7 +2,10 @@
   "rooms": [
     {
       "id": 1,
-      "coordinates": [0, 0],
+      "coordinates": [
+        0,
+        0
+      ],
       "difficulty": "medium",
       "name": "a cool name",
       "visited": true,
@@ -34,10 +37,13 @@
     },
     {
       "id": 2,
-      "coordinates": [0, 1],
+      "coordinates": [
+        0,
+        1
+      ],
       "difficulty": "easy",
       "name": "a cool name",
-      "visited": false,
+      "visited": true,
       "cleared": false,
       "hostiles": [
         {
