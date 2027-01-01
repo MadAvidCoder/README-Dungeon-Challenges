@@ -32,7 +32,7 @@ Find out more about how this all works over at [its repo](TBA).
                          #   #                         
                          #   #                         
                          #   #                         
-# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
+# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong> ▒▒▒ <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
 #             #     <strong>♯</strong>             <strong>♯</strong>     #             #
 #      <s><a href=""><strong>@</strong></a></s>      # # # <strong>♯</strong>      <strong>■</strong></a>      <strong>♯</strong> # # #      <s><a href=""><strong>@</strong></a></s>      #
 #   UNKNOWN             <strong><i>HOSTILE</i></strong>             UNKNOWN   #
