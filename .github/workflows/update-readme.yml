@@ -51,7 +51,15 @@ jobs:
           DIFFICULTY=${DIFFICULTY^^}
           sed -i "s/??DIFFICULTY_PLACEHOLDER??/$DIFFICULTY/g" README.md
 
+      - name: Get current room
+        id: current
+        run: |
+          CURRENT=$(jq -r '.id' state/current.json)
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+
       - name: Render Map
+        env:
+          current: ${{steps.current.outputs.current}}
         run: |
           declare -A MAP
           declare -A ROOMS
@@ -79,7 +87,14 @@ jobs:
                   MAP["$((x_box+14)),$((y_box+i))"]="#"
               done
 
-              MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+              if [[ $id == $current ]]; then
+                MAP["$((x_box+7)),$((y_box+2))"]="<strong>✦</strong></a>"
+
+                MAP["$((x_box+3)),$((y_box+3))"]=" <strong>"
+                MAP["$((x_box+11)),$((y_box+3))"]="</strong> "
+              else
+                MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+              fi
 
               MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
               MAP["$((x_box+7)),$((y_box+4))"]="/"
