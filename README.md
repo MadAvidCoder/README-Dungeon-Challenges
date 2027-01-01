@@ -28,21 +28,21 @@ Find out more about how this all works over at [its repo](TBA).
                     #   CLEARED   #                    
                     #     2/2     #                    
                     #             #                    
-                    # # # # # # # #                    
-                          # #                          
-                          # #                          
-                          # #                          
-# # # # # # # #     <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong>     # # # # # # # #
-#             #     <strong><i>♯</i></strong>             <strong><i>♯</i></strong>     #             #
-#      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%204&room_id=4"><strong>@</strong></a>      # # # <strong><i>♯</i></strong>      <strong>■</strong></a>      <strong><i>♯</i></strong> # # #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%205&room_id=5"><strong>@</strong></a>      #
+                    # # #     # # #                    
+                           # #                         
+                           # #                         
+                           # #                         
+# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
+#             #     <strong>♯</strong>             <strong>♯</strong>     #             #
+#      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%204&room_id=4"><strong>@</strong></a>      # # # <strong>♯</strong>      <strong>■</strong></a>      <strong>♯</strong> # # #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%205&room_id=5"><strong>@</strong></a>      #
 #   UNKNOWN             <strong><i>HOSTILE</i></strong>             UNKNOWN   #
-#     ???     # # # <strong><i>♯</i></strong>     0/2     <strong><i>♯</i></strong> # # #     ???     #
-#             #     <strong><i>♯</i></strong>             <strong><i>♯</i></strong>     #             #
-# # # # # # # #     <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong> <strong><i>♯</i></strong>     # # # # # # # #
-                          # #                          
-                          # #                          
-                          # #                          
-                    # # # # # # # #                    
+#     ???     # # # <strong>♯</strong>     0/2     <strong>♯</strong> # # #     ???     #
+#             #     <strong>♯</strong>             <strong>♯</strong>     #             #
+# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
+                           # #                         
+                           # #                         
+                           # #                         
+                    # # #     # # #                    
                     #             #                    
                     #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%203&room_id=3"><strong>@</strong></a>      #                    
                     #   UNKNOWN   #                    
