@@ -57,7 +57,7 @@ jobs:
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: h
+              hostiles: $h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
@@ -73,7 +73,7 @@ jobs:
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: h
+              hostiles: $h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
@@ -89,7 +89,7 @@ jobs:
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: h
+              hostiles: $h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
@@ -105,7 +105,7 @@ jobs:
               name: "TBA",
               visited: false,
               cleared: false,
-              hostiles: h
+              hostiles: $h
             }]' state/rooms.json > tmp.json && mv tmp.json state/rooms.json
           fi
 
