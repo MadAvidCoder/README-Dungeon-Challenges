@@ -80,12 +80,6 @@ jobs:
               y_box=$((y * 10))
 
               if [[ $id == $current ]]; then
-                if [[ "$locked" == "true" ]]; then
-                  BRIDGE_CHAR="▒"
-                else
-                  BRIDGE_CHAR=" "
-                fi
-                
                 MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong></a>"
 
                 MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
@@ -94,12 +88,11 @@ jobs:
                 WALL_CHAR="<strong>♯</strong>"
               else
                 if [[ "$locked" == "true" ]]; then
-                  MAP["$((x_box+7)),$((y_box+2))"]="<s><a href=\"\"><strong>@</strong></a></s>"
+                  ["$((x_box+7)),$((y_box+2))"]="<s><a href=\"\"><strong>@</strong></a></s>"
                 else
                   MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
                 fi
                 WALL_CHAR="#"
-                BRIDGE_CHAR=" "
               fi
 
               MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
@@ -175,27 +168,27 @@ jobs:
 
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
-                  MAP["$x_box,$((y_box+3))"]="$BRIDGE_CHAR"
+                  MAP["$x_box,$((y_box+3))"]=" "
                   MAP["$((x_box-6)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
-                  MAP["$((x_box+7)),$y_box"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+7)),$y_box"]=" "
                   MAP["$((x_box+7)),$((y_box-4))"]=" "
-                  MAP["$((x_box+6)),$y_box"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+6)),$y_box"]=" "
                   MAP["$((x_box+6)),$((y_box-4))"]=" "
-                  MAP["$((x_box+8)),$y_box"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+8)),$y_box"]=" "
                   MAP["$((x_box+8)),$((y_box-4))"]=" "
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
-                  MAP["$((x_box+14)),$((y_box+3))"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+14)),$((y_box+3))"]=" "
                   MAP["$((x_box+20)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
-                  MAP["$((x_box+7)),$((y_box+6))"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+7)),$((y_box+6))"]=" "
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
-                  MAP["$((x_box+8)),$((y_box+6))"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+8)),$((y_box+6))"]=" "
                   MAP["$((x_box+8)),$((y_box+10))"]=" "
-                  MAP["$((x_box+6)),$((y_box+6))"]="$BRIDGE_CHAR"
+                  MAP["$((x_box+6)),$((y_box+6))"]=" "
                   MAP["$((x_box+6)),$((y_box+10))"]=" "
               fi
 
@@ -212,6 +205,32 @@ jobs:
                   MAX_Y=$((y_box+6))
               fi
           done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' state/rooms.json)
+
+          if [[ "$locked" == "true" ]]; then
+            x=$(jq -r '.coordinates[0]')
+            y=$(jq -r '.coordinates[1]')
+
+            x_box=$((x * 20))
+            y_box=$((y * 10))
+
+            if [[ "${MAP["$x_box,$((y_box+3))"]}" != "<strong>♯</strong>" ]]; then
+              MAP["$x_box,$((y_box+3))"]="▒"
+            fi
+            if [[ "${MAP["$((x_box+7)),$y_box"]}" != "<strong>♯</strong>" ]]; then
+              MAP["$((x_box+6)),$y_box"]="▒"
+              MAP["$((x_box+7)),$y_box"]="▒"
+              MAP["$((x_box+8)),$y_box"]="▒"
+            fi
+            if [[ "${MAP["$((x_box+14)),$((y_box+3))"]}" != "<strong>♯</strong>" ]]; then
+              MAP["$((x_box+14)),$((y_box+3))"]="▒"
+            fi
+            if [[ "${MAP["$((x_box+7)),$((y_box+6))"]}" != "<strong>♯</strong>" ]]; then
+              MAP["$((x_box+6)),$((y_box+6))"]="▒"
+              MAP["$((x_box+7)),$((y_box+6))"]="▒"
+              MAP["$((x_box+8)),$((y_box+6))"]="▒"
+            fi
+          fi
+
 
           # render  into file
           {
