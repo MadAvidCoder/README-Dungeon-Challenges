@@ -76,25 +76,16 @@ jobs:
               x_box=$((x * 20))
               y_box=$((y * 10))
 
-              # tb
-              for ((i=0; i<15; (i+=2))); do
-                  MAP["$((x_box+i)),$y_box"]="#"
-                  MAP["$((x_box+i)),$((y_box+6))"]="#"
-              done
-
-              # lr
-              for ((i=0; i<7; i++)); do
-                  MAP["$x_box,$((y_box+i))"]="#"
-                  MAP["$((x_box+14)),$((y_box+i))"]="#"
-              done
-
               if [[ $id == $current ]]; then
                 MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong></a>"
 
                 MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
                 MAP["$((x_box+11)),$((y_box+3))"]="</i></strong> "
+
+                WALL_CHAR="<strong>#</strong>"
               else
                 MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+                WALL_CHAR="#"
               fi
 
               MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
@@ -165,6 +156,18 @@ jobs:
                   done
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
               fi
+
+              # tb
+              for ((i=0; i<15; (i+=2))); do
+                  MAP["$((x_box+i)),$y_box"]="#"
+                  MAP["$((x_box+i)),$((y_box+6))"]="#"
+              done
+
+              # lr
+              for ((i=0; i<7; i++)); do
+                  MAP["$x_box,$((y_box+i))"]="#"
+                  MAP["$((x_box+14)),$((y_box+i))"]="#"
+              done
 
               # udpate limits for later rendeirng
               if [[ "$((x_box))" -lt "$MIN_X" ]]; then
