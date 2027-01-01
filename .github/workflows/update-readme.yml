@@ -88,7 +88,7 @@ jobs:
                 WALL_CHAR="<strong>♯</strong>"
               else
                 if [[ "$locked" == "true" ]]; then
-                  ["$((x_box+7)),$((y_box+2))"]="<s><a href=\"\"><strong>@</strong></a></s>"
+                  MAP["$((x_box+7)),$((y_box+2))"]="<s><a href=\"\"><strong>@</strong></a></s>"
                 else
                   MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
                 fi
