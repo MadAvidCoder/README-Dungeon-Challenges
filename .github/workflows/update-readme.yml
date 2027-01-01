@@ -125,36 +125,28 @@ jobs:
 
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
-                  MAP["$x_box,$((y_box+3))"]=" "
                   for ((i=0;i<6;(i+=2))); do
                       MAP["$((x_box-i)),$((y_box+2))"]="#"
                       MAP["$((x_box-i)),$((y_box+4))"]="#"
                   done
-                  MAP["$((x_box-6)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
-                  MAP["$((x_box+7)),$y_box"]=" "
                   for ((i=1;i<4;i++)); do
                       MAP["$((x_box+8)),$((y_box-i))"]="#"
                       MAP["$((x_box+6)),$((y_box-i))"]="#"
                   done
-                  MAP["$((x_box+7)),$((y_box-4))"]=" "
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
-                  MAP["$((x_box+14)),$((y_box+3))"]=" "
                   for ((i=0;i<6;(i+=2))); do
                       MAP["$((x_box+14+i)),$((y_box+2))"]="#"
                       MAP["$((x_box+14+i)),$((y_box+4))"]="#"
                   done
-                  MAP["$((x_box+20)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
                   MAP["$((x_box+7)),$((y_box+6))"]=" "
-                  for ((i=1;i<4;i++)); do
                       MAP["$((x_box+8)),$((y_box+6+i))"]="#"
                       MAP["$((x_box+6)),$((y_box+6+i))"]="#"
                   done
-                  MAP["$((x_box+7)),$((y_box+10))"]=" "
               fi
 
               # walsl
@@ -166,6 +158,24 @@ jobs:
                   MAP["$x_box,$((y_box+i))"]="$WALL_CHAR"
                   MAP["$((x_box+14)),$((y_box+i))"]="$WALL_CHAR"
               done
+
+              # check passage bridge
+              if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
+                  MAP["$x_box,$((y_box+3))"]=" "
+                  MAP["$((x_box-6)),$((y_box+3))"]=" "
+              fi
+              if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
+                  MAP["$((x_box+7)),$y_box"]=" "
+                  MAP["$((x_box+7)),$((y_box-4))"]=" "
+              fi
+              if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
+                  MAP["$((x_box+14)),$((y_box+3))"]=" "
+                  MAP["$((x_box+20)),$((y_box+3))"]=" "
+              fi
+              if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
+                  MAP["$((x_box+7)),$((y_box+6))"]=" "
+                  MAP["$((x_box+7)),$((y_box+10))"]=" "
+              fi
 
               if [[ "$((x_box))" -lt "$MIN_X" ]]; then
                   MIN_X=$x_box
