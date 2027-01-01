@@ -80,7 +80,7 @@ jobs:
               y_box=$((y * 10))
 
               if [[ $id == $current ]]; then
-                if [[ "$locked" == "true"]]; then
+                if [[ "$locked" == "true" ]]; then
                   BRIDGE_CHAR="▒"
                 else
                   BRIDGE_CHAR=" "
