@@ -80,7 +80,7 @@ jobs:
               y_box=$((y * 10))
 
               if [[ $id == $current ]]; then
-                MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong></a>"
+                MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong>"
 
                 MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
                 MAP["$((x_box+11)),$((y_box+3))"]="</i></strong> "
