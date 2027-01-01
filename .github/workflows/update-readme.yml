@@ -175,27 +175,27 @@ jobs:
 
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
-                  MAP["$x_box,$((y_box+3))"]="$BRIDGE"
+                  MAP["$x_box,$((y_box+3))"]="$BRIDGE_CHAR"
                   MAP["$((x_box-6)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
-                  MAP["$((x_box+7)),$y_box"]="$BRIDGE"
+                  MAP["$((x_box+7)),$y_box"]="$BRIDGE_CHAR"
                   MAP["$((x_box+7)),$((y_box-4))"]=" "
-                  MAP["$((x_box+6)),$y_box"]="$BRIDGE"
+                  MAP["$((x_box+6)),$y_box"]="$BRIDGE_CHAR"
                   MAP["$((x_box+6)),$((y_box-4))"]=" "
-                  MAP["$((x_box+8)),$y_box"]="$BRIDGE"
+                  MAP["$((x_box+8)),$y_box"]="$BRIDGE_CHAR"
                   MAP["$((x_box+8)),$((y_box-4))"]=" "
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
-                  MAP["$((x_box+14)),$((y_box+3))"]="$BRIDGE"
+                  MAP["$((x_box+14)),$((y_box+3))"]="$BRIDGE_CHAR"
                   MAP["$((x_box+20)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
-                  MAP["$((x_box+7)),$((y_box+6))"]="$BRIDGE"
+                  MAP["$((x_box+7)),$((y_box+6))"]="$BRIDGE_CHAR"
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
-                  MAP["$((x_box+8)),$((y_box+6))"]="$BRIDGE"
+                  MAP["$((x_box+8)),$((y_box+6))"]="$BRIDGE_CHAR"
                   MAP["$((x_box+8)),$((y_box+10))"]=" "
-                  MAP["$((x_box+6)),$((y_box+6))"]="$BRIDGE"
+                  MAP["$((x_box+6)),$((y_box+6))"]="$BRIDGE_CHAR"
                   MAP["$((x_box+6)),$((y_box+10))"]=" "
               fi
 
