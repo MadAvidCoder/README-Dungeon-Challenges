@@ -24,7 +24,7 @@ Find out more about how this all works over at [its repo](TBA).
 <pre><code>
                     # # # # # # # #                    
                     #             #                    
-                    #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%201&room_id=1"><strong>@</strong></a>      #                    
+                    #      <s><a href=""><strong>@</strong></a></s>      #                    
                     #   CLEARED   #                    
                     #     2/2     #                    
                     #             #                    
@@ -34,7 +34,7 @@ Find out more about how this all works over at [its repo](TBA).
                          #   #                         
 # # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
 #             #     <strong>♯</strong>             <strong>♯</strong>     #             #
-#      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%204&room_id=4"><strong>@</strong></a>      # # # <strong>♯</strong>      <strong>■</strong></a>      <strong>♯</strong> # # #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%205&room_id=5"><strong>@</strong></a>      #
+#      <s><a href=""><strong>@</strong></a></s>      # # # <strong>♯</strong>      <strong>■</strong></a>      <strong>♯</strong> # # #      <s><a href=""><strong>@</strong></a></s>      #
 #   UNKNOWN             <strong><i>HOSTILE</i></strong>             UNKNOWN   #
 #     ???     # # # <strong>♯</strong>     0/2     <strong>♯</strong> # # #     ???     #
 #             #     <strong>♯</strong>             <strong>♯</strong>     #             #
@@ -44,7 +44,7 @@ Find out more about how this all works over at [its repo](TBA).
                          #   #                         
                     # # #     # # #                    
                     #             #                    
-                    #      <a href="https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%203&room_id=3"><strong>@</strong></a>      #                    
+                    #      <s><a href=""><strong>@</strong></a></s>      #                    
                     #   UNKNOWN   #                    
                     #     ???     #                    
                     #             #                    
