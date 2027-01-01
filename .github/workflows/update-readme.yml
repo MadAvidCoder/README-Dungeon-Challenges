@@ -207,8 +207,8 @@ jobs:
           done < <(jq -r '.rooms[] | [.id, .coordinates[0], .coordinates[1], .visited, .cleared, (.hostiles | length), ([.hostiles[] | select(.defeated == true)] | length)] | @tsv' state/rooms.json)
 
           if [[ "$locked" == "true" ]]; then
-            x=$(jq -r '.coordinates[0]')
-            y=$(jq -r '.coordinates[1]')
+            x=$(jq -r '.coordinates[0]' state/current.json)
+            y=$(jq -r '.coordinates[1]' state/current.json)
 
             x_box=$((x * 20))
             y_box=$((y * 10))
