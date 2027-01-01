@@ -132,8 +132,8 @@ jobs:
               fi
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
                   for ((i=1;i<4;i++)); do
-                      MAP["$((x_box+8)),$((y_box-i))"]="#"
-                      MAP["$((x_box+6)),$((y_box-i))"]="#"
+                      MAP["$((x_box+9)),$((y_box-i))"]="#"
+                      MAP["$((x_box+7)),$((y_box-i))"]="#"
                   done
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
@@ -144,8 +144,8 @@ jobs:
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
                   for ((i=1;i<4;i++)); do
-                      MAP["$((x_box+8)),$((y_box+6+i))"]="#"
-                      MAP["$((x_box+6)),$((y_box+6+i))"]="#"
+                      MAP["$((x_box+9)),$((y_box+6+i))"]="#"
+                      MAP["$((x_box+7)),$((y_box+6+i))"]="#"
                   done
               fi
 
@@ -167,6 +167,10 @@ jobs:
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
                   MAP["$((x_box+7)),$y_box"]=" "
                   MAP["$((x_box+7)),$((y_box-4))"]=" "
+                  MAP["$((x_box+6)),$y_box"]=" "
+                  MAP["$((x_box+6)),$((y_box-4))"]=" "
+                  MAP["$((x_box+8)),$y_box"]=" "
+                  MAP["$((x_box+8)),$((y_box-4))"]=" "
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
                   MAP["$((x_box+14)),$((y_box+3))"]=" "
@@ -175,6 +179,10 @@ jobs:
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
                   MAP["$((x_box+7)),$((y_box+6))"]=" "
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
+                  MAP["$((x_box+8)),$((y_box+6))"]=" "
+                  MAP["$((x_box+8)),$((y_box+10))"]=" "
+                  MAP["$((x_box+6)),$((y_box+6))"]=" "
+                  MAP["$((x_box+6)),$((y_box+10))"]=" "
               fi
 
               if [[ "$((x_box))" -lt "$MIN_X" ]]; then
