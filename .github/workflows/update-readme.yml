@@ -82,7 +82,7 @@ jobs:
                 MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
                 MAP["$((x_box+11)),$((y_box+3))"]="</i></strong> "
 
-                WALL_CHAR="<strong><i>#</i></strong>"
+                WALL_CHAR="<strong><i>♯</i></strong>"
               else
                 MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
                 WALL_CHAR="#"
