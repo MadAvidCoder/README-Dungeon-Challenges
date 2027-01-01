@@ -69,6 +69,122 @@
           "defeated": false
         }
       ]
+    },
+    {
+      "id": 3,
+      "coordinates": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 14,
+          "name": "Protocol Knight",
+          "challenge": {
+            "type": "trivia",
+            "question": "Which transport-layer protocol provides reliable, ordered delivery of data?",
+            "answer": "TCP",
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 16,
+          "name": "DNS Banshee",
+          "challenge": {
+            "type": "trivia",
+            "question": "What does DNS primarily translate domain names into?",
+            "answer": "IP addresses",
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "coordinates": [
+        -1,
+        1
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 29,
+          "name": "The Stack Overflow",
+          "challenge": {
+            "type": "trivia",
+            "question": "What is the name of the programming paradigm where functions are treated as values and side effects are minimised?",
+            "answer": "Functional programming",
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 1,
+          "name": "Segmentation Fault",
+          "challenge": {
+            "type": "trivia",
+            "question": "What is the average time complexity of hash table lookup?",
+            "answer": "O(1)",
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 12,
+          "name": "QuickSort Revenant",
+          "challenge": {
+            "type": "trivia",
+            "question": "What is the worst-case time complexity of quicksort?",
+            "answer": "O(n^2)",
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "coordinates": [
+        1,
+        1
+      ],
+      "difficulty": "medium",
+      "name": "TBA",
+      "visited": false,
+      "cleared": false,
+      "hostiles": [
+        {
+          "id": 4,
+          "name": "Binary Searcher",
+          "challenge": {
+            "type": "trivia",
+            "question": "What is the worst-case time complexity of binary search on a sorted array?",
+            "answer": "O(log n)",
+            "solved": false
+          },
+          "defeated": false
+        },
+        {
+          "id": 30,
+          "name": "The Halting Horror",
+          "challenge": {
+            "type": "trivia",
+            "question": "What famous problem asks whether an arbitrary program will eventually halt or run forever?",
+            "answer": "Halting problem",
+            "solved": false
+          },
+          "defeated": false
+        }
+      ]
     }
   ]
 }
