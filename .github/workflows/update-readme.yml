@@ -56,11 +56,14 @@ jobs:
         id: current
         run: |
           CURRENT=$(jq -r '.id' state/current.json)
+          LOCKED=$(jq -r '.cleared | not' state/current.json)
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          echo "locked=$LOCKED" >> "$GITHUB_OUTPUT"
 
       - name: Render Map
         env:
           current: ${{steps.current.outputs.current}}
+          locked: ${{steps.current.outputs.locked}}
         run: |
           declare -A MAP
           declare -A ROOMS
@@ -77,6 +80,12 @@ jobs:
               y_box=$((y * 10))
 
               if [[ $id == $current ]]; then
+                if [[ "$locked" == "true"]]; then
+                  BRIDGE_CHAR="▒"
+                else
+                  BRIDGE_CHAR=" "
+                fi
+                
                 MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong></a>"
 
                 MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
@@ -84,8 +93,13 @@ jobs:
 
                 WALL_CHAR="<strong>♯</strong>"
               else
-                MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+                if [[ "$locked" == "true"]]; then
+                  ["$((x_box+7)),$((y_box+2))"]="<s><a href=\"\"><strong>@</strong></a></s>"
+                else
+                  MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
+                fi
                 WALL_CHAR="#"
+                BRIDGE_CHAR=" "
               fi
 
               MAP["$((x_box+6)),$((y_box+4))"]="$defeated"
@@ -161,27 +175,27 @@ jobs:
 
               # check passage bridge
               if [[ -n ${ROOMS["$((x-1)),$y"]} ]]; then
-                  MAP["$x_box,$((y_box+3))"]=" "
+                  MAP["$x_box,$((y_box+3))"]="$BRIDGE"
                   MAP["$((x_box-6)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y-1))"]} ]]; then
-                  MAP["$((x_box+7)),$y_box"]=" "
+                  MAP["$((x_box+7)),$y_box"]="$BRIDGE"
                   MAP["$((x_box+7)),$((y_box-4))"]=" "
-                  MAP["$((x_box+6)),$y_box"]=" "
+                  MAP["$((x_box+6)),$y_box"]="$BRIDGE"
                   MAP["$((x_box+6)),$((y_box-4))"]=" "
-                  MAP["$((x_box+8)),$y_box"]=" "
+                  MAP["$((x_box+8)),$y_box"]="$BRIDGE"
                   MAP["$((x_box+8)),$((y_box-4))"]=" "
               fi
               if [[ -n ${ROOMS["$((x+1)),$y"]} ]]; then
-                  MAP["$((x_box+14)),$((y_box+3))"]=" "
+                  MAP["$((x_box+14)),$((y_box+3))"]="$BRIDGE"
                   MAP["$((x_box+20)),$((y_box+3))"]=" "
               fi
               if [[ -n ${ROOMS["$x,$((y+1))"]} ]]; then
-                  MAP["$((x_box+7)),$((y_box+6))"]=" "
+                  MAP["$((x_box+7)),$((y_box+6))"]="$BRIDGE"
                   MAP["$((x_box+7)),$((y_box+10))"]=" "
-                  MAP["$((x_box+8)),$((y_box+6))"]=" "
+                  MAP["$((x_box+8)),$((y_box+6))"]="$BRIDGE"
                   MAP["$((x_box+8)),$((y_box+10))"]=" "
-                  MAP["$((x_box+6)),$((y_box+6))"]=" "
+                  MAP["$((x_box+6)),$((y_box+6))"]="$BRIDGE"
                   MAP["$((x_box+6)),$((y_box+10))"]=" "
               fi
 
