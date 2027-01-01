@@ -251,6 +251,16 @@ jobs:
               d
           }' README.md
 
+      - name: Update Locked Indicator
+        env:
+          locked: ${{ steps.current.outputs.locked }}
+        run: |
+          if [[ "$locked" == "true" ]]; then
+            sed -i "s/??LOCKED_PLACEHOLDER??/~~_Click any room to jump there and view the submitted solutions_~~<br>Navigation **LOCKED** due to active encouter/g" README.md
+          else
+            sed -i "s/??LOCKED_PLACEHOLDER??/**Click any room to jump there and view the submitted solutions**/g" README.md
+          fi
+
       - name: Commit Edits
         id: commit
         run: |
