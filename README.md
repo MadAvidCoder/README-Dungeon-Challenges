@@ -22,23 +22,23 @@ Find out more about how this all works over at [its repo](TBA).
 ## Map
 
 <pre><code>
-                    # # # ▒▒▒ # # #                    
+                    # # # # # # # #                    
                     #             #                    
                     #      <s><a href=""><strong>@</strong></a></s>      #                    
-                    ▒   CLEARED   ▒                    
+                    #   CLEARED   #                    
                     #     2/2     #                    
                     #             #                    
-                    # # # ▒▒▒ # # #                    
+                    # # #     # # #                    
                          #   #                         
                          #   #                         
                          #   #                         
-# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
+# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong> ▒▒▒ <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
 #             #     <strong>♯</strong>             <strong>♯</strong>     #             #
-#      <s><a href=""><strong>@</strong></a></s>      # # # <strong>♯</strong>      <strong>■</strong></a>      <strong>♯</strong> # # #      <s><a href=""><strong>@</strong></a></s>      #
-#   UNKNOWN             <strong><i>HOSTILE</i></strong>             UNKNOWN   #
+#      <s><a href=""><strong>@</strong></a></s>      # # # <strong>♯</strong>      <strong>■</strong>      <strong>♯</strong> # # #      <s><a href=""><strong>@</strong></a></s>      #
+#   UNKNOWN         ▒   <strong><i>HOSTILE</i></strong>   ▒         UNKNOWN   #
 #     ???     # # # <strong>♯</strong>     0/2     <strong>♯</strong> # # #     ???     #
 #             #     <strong>♯</strong>             <strong>♯</strong>     #             #
-# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
+# # # # # # # #     <strong>♯</strong> <strong>♯</strong> <strong>♯</strong> ▒▒▒ <strong>♯</strong> <strong>♯</strong> <strong>♯</strong>     # # # # # # # #
                          #   #                         
                          #   #                         
                          #   #                         
