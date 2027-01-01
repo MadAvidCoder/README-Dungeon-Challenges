@@ -2,6 +2,7 @@ name: Render README from stored state
 
 on:
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -88,10 +89,10 @@ jobs:
               done
 
               if [[ $id == $current ]]; then
-                MAP["$((x_box+7)),$((y_box+2))"]="<strong>✦</strong></a>"
+                MAP["$((x_box+7)),$((y_box+2))"]="<strong>■</strong></a>"
 
-                MAP["$((x_box+3)),$((y_box+3))"]=" <strong>"
-                MAP["$((x_box+11)),$((y_box+3))"]="</strong> "
+                MAP["$((x_box+3)),$((y_box+3))"]=" <strong><i>"
+                MAP["$((x_box+11)),$((y_box+3))"]="</i></strong> "
               else
                 MAP["$((x_box+7)),$((y_box+2))"]="<a href=\"https://github.com/MadAvidCoder/README-Dungeon-Challenges/issues/new?template=navigate.yml&title=Navigating%20to:%20${id}&room_id=${id}\"><strong>@</strong></a>"
               fi
